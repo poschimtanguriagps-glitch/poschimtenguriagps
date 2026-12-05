@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="bn"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>পশ্চিম টেংগুরিয়া সরকারি প্রাথমিক বিদ্যালয় | স্কুল ম্যানেজমেন্ট সিস্টেম</title>
+    <style>
+        @font-face {
+            font-family: 'NikoshBAN';
+            src: local('NikoshBAN'), local('Nikosh BAN'), local('Nikosh');
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'NikoshBAN', 'Nikosh BAN', 'Nikosh', 'SolaimanLipi', 'Kalpurush', sans-serif;
+        }
+
+        body {
+            background-color: #f3f6f9;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        /* নেভিগেশন বার */
+        header {
+            background: linear-gradient(90deg, #0f2942 0%, #1e40af 100%);
+            color: #ffffff;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-area h2 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .logo-area span {
+            font-size: 14px;
+            color: #cbd5e1;
+            display: block;
+        }
+
+        .menu-btn {
+            font-size: 24px;
+            background: none;
+            border: 1px solid rgba(255,255,255,0.4);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        nav ul li a, nav ul li button {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        nav ul li a:hover, nav ul li button:hover {
+            background-color: rgba(255,255,255,0.15);
+        }
+
+        .btn-admin {
+            background-color: #f59e0b !important;
+            color: #111827 !important;
+            font-weight: 700 !important;
+        }
+
+        .btn-logout {
+            background-color: #dc2626 !important;
+            display: none;
+        }
+
+        /* অ্যাডমিন কন্ট্রোল প্যানেল */
+        #adminBar {
+            display: none;
+            background-color: #fef3c7;
+            border-bottom: 2px solid #f59e0b;
+            padding: 15px 30px;
+            text-align: center;
+        }
+
+        #adminBar h3 {
+            color: #92400e;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .admin-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-export {
+            background-color: #059669;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .btn-export:hover {
+            background-color: #047857;
+        }
+
+        /* ব্যানার */
+        .hero {
+            text-align: center;
+            padding: 55px 20px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            margin-bottom: 25px;
+            color: #e2e8f0;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 11px 22px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-white {
+            background-color: #ffffff;
+            color: #1e3a8a;
+        }
+
+        .btn-amber {
+            background-color: #f59e0b;
+            color: #111827;
+        }
+
+        .btn-green {
+            background-color: #10b981;
+            color: #ffffff;
+        }
+
+        .btn-purple {
+            background-color: #7c3aed;
+            color: #ffffff;
+        }
+
+        /* মূল কন্টেইনার */
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            margin-bottom: 30px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .card-header h2 {
+            font-size: 23px;
+            color: #1e3a8a;
+        }
+
+        .session-badge {
+            font-size: 14px;
+            background-color: #e0e7ff;
+            color: #1e40af;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        /* ফটো গ্যালারি স্টাইল */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+        }
+
+        .gallery-img-wrap {
+            width: 100%;
+            height: 180px;
+            background: #cbd5e1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-caption {
+            padding: 12px 15px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #1e2937;
+            text-align: center;
+        }
+
+        /* অ্যাডমিন ফর্ম বক্স */
+        .admin-form-box {
+            display: none;
+            background: #f8fafc;
+            border: 1px dashed #2563eb;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .admin-form-box h4 {
+            color: #1e40af;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .btn-add {
+            background-color: #2563eb;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-csv {
+            background-color: #0d9488;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-del {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* নোটিশ তালিকা */
+        .notice-list {
+            list-style: none;
+        }
+
+        .notice-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .notice-list li:last-child {
+            border-bottom: none;
+        }
+
+        .notice-title {
+            font-weight: 700;
+            font-size: 17px;
+            color: #111827;
+        }
+
+        .notice-date {
+            font-size: 14px;
+            color: #64748b;
+            display: block;
+        }
+
+        /* ফলাফল অনুসন্ধান */
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .search-box select, .search-box input {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .result-display {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            margin-top: 12px;
+        }
+
+        /* শিক্ষার্থী তালিকা টেবিল */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 11px 14px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 15px;
+        }
+
+        th {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .summary-table th, .summary-table td {
+            text-align: center;
+        }
+        
+        .summary-table tr.total-row {
+            background-color: #eff6ff;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+
+        /* শিক্ষকমণ্ডলী কার্ড */
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .teacher-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #1e40af;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .teacher-card.head-teacher {
+            border-top: 4px solid #f59e0b;
+            background: #fffbeb;
+        }
+
+        .teacher-badge {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            font-size: 13px;
+            padding: 3px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .head-teacher .teacher-badge {
+            background: #d97706;
+        }
+
+        .teacher-card h3 {
+            font-size: 20px;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .teacher-info {
+            font-size: 15px;
+            color: #475569;
+            margin-bottom: 4px;
+        }
+
+        .teacher-phone {
+            display: inline-block;
+            margin-top: 8px;
+            color: #059669;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        /* লগইন মডাল */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.65);
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 22px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #64748b;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        footer {
+            background: #0f2942;
+            color: #e2e8f0;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
+            font-size: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: block;
+            }
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 72px;
+                right: 0;
+                background: #0f2942;
+                width: 100%;
+                padding: 15px 0;
+            }
+            nav ul.active {
+                display: flex;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- হেডার -->
+    <header>
+        <div class="logo-area" style="display: flex; align-items: center; gap: 15px;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Government_Seal_of_Bangladesh.svg" alt="লোগো" style="width: 55px; height: 55px; object-fit: contain; background: rgb(255, 255, 255); padding: 3px; border-radius: 50%; box-shadow: rgba(0, 0, 0, 0.2) 0px 2px 5px; display: none;" onerror="this.style.display='none'">
+            <div>
+                <h2>পশ্চিম টেংগুরিয়া সরকারি প্রাথমিক বিদ্যালয়</h2>
+                <span>উপজেলা: নিকলী, জেলা: কিশোরগঞ্জ | স্থাপিত: ১৯৮৯, বিদ্যালয় কোড: ১৬২৬৭১, ইএমআইএস কোড: ৯৯৩০৫০৯১২১২</span>
+            </div>
+        </div>
+        <button class="menu-btn" id="menuBtn" onclick="toggleMenu()">☰ মেনু</button>
+        <nav>
+            <ul id="navList" class="">
+                <li><a href="#noticeSection">নোটিশ বোর্ড</a></li>
+                <li><a href="#resultSection">ফলাফল</a></li>
+                <li><a href="#classSummarySection">পরিসংখ্যান</a></li>
+                <li id="studentNavItem" style="display: none;"><a href="#studentSection">শিক্ষার্থী তথ্য</a></li>
+                <li><a href="#gallerySection">ফটো গ্যালারি</a></li>
+                <li><a href="#teacherSection">শিক্ষকমণ্ডলী</a></li>
+                <li><a href="#contactSection">যোগাযোগ</a></li>
+                <li><button class="btn-admin" id="loginNavBtn" onclick="openModal()" style="display: inline-block;">অ্যাডমিন প্রবেশ</button></li>
+                <li><button class="btn-logout" id="logoutNavBtn" onclick="logoutAdmin()" style="display: none;">বের হোন</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- অ্যাডমিন কন্ট্রোল প্যানেল -->
+    <div id="adminBar" style="display: none;">
+        <h3>🔐 অ্যাডমিন মোড চালু রয়েছে — আপনি তথ্য যোগ, আপলোড ও পরিবর্তন করতে পারবেন</h3>
+        <div class="admin-actions">
+            <button class="btn-export" onclick="exportUpdatedHTML()">💾 আপডেট করা ওয়েবসাইট ফাইল (index.html) ডাউনলোড করুন</button>
+        </div>
+        <p style="font-size: 14px; color: #78350f; margin-top: 8px;">নতুন ছবি, শিক্ষার্থী বা নোটিশ যোগ করার পর এই বাটনে ক্লিক করে নতুন ফাইলটি ডাউনলোড করুন এবং আপনার হোস্টিংয়ে আপলোড করুন।</p>
+    </div>
+
+   
+        <!-- নোটিশ এবং ফলাফল -->
+        <div class="grid-2">
+            <!-- নোটিশ বোর্ড -->
+            <div class="card" id="noticeSection" style="margin-bottom: 0;">
+                <div class="card-header">
+                    <h2>📌 নোটিশ বোর্ড</h2>
+                </div>
+
+                <!-- অ্যাডমিন নোটিশ যোগ ফর্ম -->
+                <div class="admin-form-box" id="noticeAdminForm" style="display: none;">
+                    <h4>+ নতুন নোটিশ যুক্ত করুন</h4>
+                    <div class="form-row">
+                        <input type="text" id="newNoticeTitle" placeholder="নোটিশের শিরোনাম লিখুন">
+                        <input type="text" id="newNoticeDate" placeholder="তারিখ (যেমন: ১২ নভেম্বর, ২০২৬)">
+                    </div>
+                    <button class="btn-add" onclick="addNotice()">নোটিশ প্রকাশ করুন</button>
+                </div>
+
+                <ul class="notice-list" id="noticeList"></ul>
+            </div>
+
+            <!-- ফলাফল অনুসন্ধান -->
+            <div class="card" id="resultSection" style="margin-bottom: 0;">
+                <div class="card-header">
+                    <h2>📊 পরীক্ষার ফলাফল (সবার জন্য)</h2>
+                </div>
+
+                <!-- অ্যাডমিন ফলাফল যোগ ফর্ম -->
+                <div class="admin-form-box" id="resultAdminForm" style="display: none;">
+                    <h4>+ নতুন শিক্ষার্থীর ফলাফল যুক্ত করুন</h4>
+                    <div class="form-row">
+                        <select id="resClass">
+                            <option value="প্রাক-প্রাথমিক">প্রাক-প্রাথমিক</option>
+                            <option value="প্রথম শ্রেণি">প্রথম শ্রেণি</option>
+                            <option value="দ্বিতীয় শ্রেণি">দ্বিতীয় শ্রেণি</option>
+                            <option value="তৃতীয় শ্রেণি">তৃতীয় শ্রেণি</option>
+                            <option value="চতুর্থ শ্রেণি">চতুর্থ শ্রেণি</option>
+                            <option value="পঞ্চম শ্রেণি">পঞ্চম শ্রেণি</option>
+                        </select>
+                        <input type="text" id="resRoll" placeholder="রোল নম্বর (যেমন: 101)">
+                    </div>
+                    <div class="form-row">
+                        <input type="text" id="resName" placeholder="শিক্ষার্থীর নাম">
+                        <input type="text" id="resGpa" placeholder="ফলাফল / গ্রেড (যেমন: A+ / উত্তীর্ণ)">
+                    </div>
+                    <button class="btn-add" onclick="addResult()">ফলাফল যুক্ত করুন</button>
+                </div>
+
+                <p style="margin-bottom: 12px; font-size: 16px; color: #475569;">শ্রেণি ও রোল নম্বর দিয়ে পরীক্ষার ফলাফল যাচাই করুন:</p>
+                <div class="search-box">
+                    <select id="searchClass">
+                        <option value="প্রাক-প্রাথমিক">প্রাক-প্রাথমিক</option>
+                        <option value="প্রথম শ্রেণি">প্রথম শ্রেণি</option>
+                        <option value="দ্বিতীয় শ্রেণি">দ্বিতীয় শ্রেণি</option>
+                        <option value="তৃতীয় শ্রেণি">তৃতীয় শ্রেণি</option>
+                        <option value="চতুর্থ শ্রেণি">চতুর্থ শ্রেণি</option>
+                        <option value="পঞ্চম শ্রেণি">পঞ্চম শ্রেণি</option>
+                    </select>
+                    <input type="text" id="searchRoll" placeholder="রোল নম্বর লিখুন (যেমন: 101)">
+                    <button class="btn-add" onclick="searchResult()">ফলাফল দেখুন</button>
+                </div>
+                <div class="result-display" id="resultOutput"></div>
+            </div>
+        </div>
+
+        <!-- শ্রেণিভিত্তিক শিক্ষার্থীদের তালিকা -->
+        <div class="card" id="classSummarySection">
+            <div class="card-header">
+                <h2>📊 শ্রেণিভিত্তিক শিক্ষার্থীদের তালিকা <span class="session-badge" id="displaySessionBadge">সেশন: ২০২৬</span></h2>
+            </div>
+
+            <!-- অ্যাডমিন শ্রেণিভিত্তিক সংখ্যা ও সেশন আপডেট ফর্ম -->
+            <div class="admin-form-box" id="classSummaryAdminForm" style="display: none;">
+                <h4>✏️ সেশন ও শ্রেণিভিত্তিক শিক্ষার্থীর সংখ্যা হালনাগাদ করুন</h4>
+                <div class="form-row" style="max-width: 350px; margin-bottom: 15px;">
+                    <div>
+                        <label style="font-size: 14px; font-weight: 600; display: block; margin-bottom: 4px;">সেশন পরিবর্তন করুন:</label>
+                        <div style="display: flex; gap: 8px;">
+                            <input type="text" id="inputSessionYear" placeholder="যেমন: ২০২৬">
+                            <button class="btn-add" onclick="updateSession()">সেশন সেভ</button>
+                        </div>
+                    </div>
+                </div>
+                <hr style="margin: 12px 0; border: 0; border-top: 1px solid #cbd5e1;">
+                <div class="form-row">
+                    <select id="sumClass">
+                        <option value="প্রাক-প্রাথমিক">প্রাক-প্রাথমিক</option>
+                        <option value="প্রথম শ্রেণি">প্রথম শ্রেণি</option>
+                        <option value="দ্বিতীয় শ্রেণি">দ্বিতীয় শ্রেণি</option>
+                        <option value="তৃতীয় শ্রেণি">তৃতীয় শ্রেণি</option>
+                        <option value="চতুর্থ শ্রেণি">চতুর্থ শ্রেণি</option>
+                        <option value="পঞ্চম শ্রেণি">পঞ্চম শ্রেণি</option>
+                    </select>
+                    <input type="number" id="sumBoys" placeholder="বালক সংখ্যা (যেমন: 25)" min="0">
+                    <input type="number" id="sumGirls" placeholder="বালিকা সংখ্যা (যেমন: 28)" min="0">
+                    <button class="btn-add" onclick="updateClassSummary()">তথ্য হালনাগাদ করুন</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="summary-table">
+                    <thead>
+                        <tr>
+                            <th>শ্রেণি</th>
+                            <th>বালক</th>
+                            <th>বালিকা</th>
+                            <th>মোট শিক্ষার্থী</th>
+                        </tr>
+                    </thead>
+                    <tbody id="classSummaryTableBody"><tr>
+                    <td><strong>প্রাক-প্রাথমিক</strong></td>
+                    <td>৯</td>
+                    <td>৬</td>
+                    <td><strong>১৫</strong></td>
+                </tr><tr>
+                    <td><strong>প্রথম শ্রেণি</strong></td>
+                    <td>৪</td>
+                    <td>৪</td>
+                    <td><strong>৮</strong></td>
+                </tr><tr>
+                    <td><strong>দ্বিতীয় শ্রেণি</strong></td>
+                    <td>৬</td>
+                    <td>৭</td>
+                    <td><strong>১৩</strong></td>
+                </tr><tr>
+                    <td><strong>তৃতীয় শ্রেণি</strong></td>
+                    <td>৫</td>
+                    <td>৩</td>
+                    <td><strong>৮</strong></td>
+                </tr><tr>
+                    <td><strong>চতুর্থ শ্রেণি</strong></td>
+                    <td>৬</td>
+                    <td>৪</td>
+                    <td><strong>১০</strong></td>
+                </tr><tr>
+                    <td><strong>পঞ্চম শ্রেণি</strong></td>
+                    <td>৪</td>
+                    <td>৮</td>
+                    <td><strong>১২</strong></td>
+                </tr><tr class="total-row">
+                <td>সর্বমোট</td>
+                <td>৩৪</td>
+                <td>৩২</td>
+                <td>৬৬</td>
+            </tr></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- শিক্ষার্থীদের তথ্য সেকশন -->
+        <div class="card" id="studentSection" style="display: none;">
+            <div class="card-header">
+                <h2>🎓 শিক্ষার্থীদের বিস্তারিত তথ্য তালিকা</h2>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <select id="filterStudentClass" onchange="renderStudents()" style="width: auto; padding: 7px 12px;">
+                        <option value="সকল">সকল শ্রেণি</option>
+                        <option value="প্রাক-প্রাথমিক">প্রাক-প্রাথমিক</option>
+                        <option value="প্রথম শ্রেণি">প্রথম শ্রেণি</option>
+                        <option value="দ্বিতীয় শ্রেণি">দ্বিতীয় শ্রেণি</option>
+                        <option value="তৃতীয় শ্রেণি">তৃতীয় শ্রেণি</option>
+                        <option value="চতুর্থ শ্রেণি">চতুর্থ শ্রেণি</option>
+                        <option value="পঞ্চম শ্রেণি">পঞ্চম শ্রেণি</option>
+                    </select>
+                    <input type="text" id="searchStudentInput" onkeyup="renderStudents()" placeholder="নাম, রোল বা জন্মনিবন্ধন খুঁজুন..." style="width: 220px; padding: 7px 12px;">
+                </div>
+            </div>
+
+            <!-- অ্যাডমিন শিক্ষার্থী যোগ ও ফাইল আপলোড ফর্ম -->
+            <div class="admin-form-box" id="studentAdminForm" style="display: none;">
+                <h4>+ নতুন শিক্ষার্থীর তথ্য যুক্ত করুন (এককভাবে)</h4>
+                <div class="form-row">
+                    <select id="stuClass">
+                        <option value="প্রাক-প্রাথমিক">প্রাক-প্রাথমিক</option>
+                        <option value="প্রথম শ্রেণি">প্রথম শ্রেণি</option>
+                        <option value="দ্বিতীয় শ্রেণি">দ্বিতীয় শ্রেণি</option>
+                        <option value="তৃতীয় শ্রেণি">তৃতীয় শ্রেণি</option>
+                        <option value="চতুর্থ শ্রেণি">চতুর্থ শ্রেণি</option>
+                        <option value="পঞ্চম শ্রেণি">পঞ্চম শ্রেণি</option>
+                    </select>
+                    <input type="text" id="stuRoll" placeholder="রোল নম্বর (যেমন: 101)">
+                    <input type="text" id="stuName" placeholder="শিক্ষার্থীর নাম">
+                    <input type="text" id="stuBirthReg" placeholder="১৭ ডিজিটের জন্মনিবন্ধন নম্বর">
+                    <input type="text" id="stuGuardianPhone" placeholder="অভিভাবকের মোবাইল নম্বর">
+                </div>
+                <button class="btn-add" onclick="addStudent()">শিক্ষার্থী যুক্ত করুন</button>
+
+                <hr style="margin: 18px 0; border: 0; border-top: 1px solid #cbd5e1;">
+
+                <h4>📂 একসাথে অনেক শিক্ষার্থীর তথ্য আপলোড করুন (CSV / এক্সেল ফাইল)</h4>
+                <p style="font-size: 14px; color: #475569; margin-bottom: 10px;">
+                    ফাইলের কলামের ক্রম হবে: <strong>শ্রেণি, রোল, শিক্ষার্থীর নাম, জন্মনিবন্ধন নম্বর, অভিভাবকের মোবাইল</strong>
+                </p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                    <input type="file" id="csvFileInput" accept=".csv" style="max-width: 300px; background: white;">
+                    <button class="btn-csv" onclick="uploadCSV()">ফাইল আপলোড করুন</button>
+                    <button class="btn-white" style="border: 1px solid #94a3b8; padding: 8px 14px; font-size: 14px;" onclick="downloadSampleCSV()">নমুনা CSV ফাইল ডাউনলোড</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>শ্রেণি</th>
+                            <th>রোল</th>
+                            <th>শিক্ষার্থীর নাম</th>
+                            <th>জন্মনিবন্ধন নম্বর</th>
+                            <th>অভিভাবকের মোবাইল</th>
+                            <th class="admin-col" style="display: none;">অ্যাকশন</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ফটো গ্যালারি সেকশন -->
+        <div class="card" id="gallerySection">
+            <div class="card-header">
+                <h2>📸 ফটো গ্যালারি</h2>
+            </div>
+
+            <!-- অ্যাডমিন ছবি যোগ ফর্ম -->
+            <div class="admin-form-box" id="galleryAdminForm" style="display: none;">
+                <h4>+ গ্যালারিতে নতুন ছবি যুক্ত করুন</h4>
+                <div class="form-row">
+                    <input type="text" id="imgTitle" placeholder="ছবির ক্যাপশন/শিরোনাম">
+                    <input type="text" id="imgUrl" placeholder="ছবির লিংক (Image URL)">
+                </div>
+                <button class="btn-add" onclick="addGalleryImage()">ছবি যুক্ত করুন</button>
+            </div>
+
+            <div class="gallery-grid" id="galleryGrid"><div class="gallery-item">
+                    <div class="gallery-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="বিদ্যালয় ভবন ও প্রাঙ্গণ" onerror="this.src='https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&amp;fit=crop&amp;w=600&amp;q=80'">
+                    </div>
+                    <div class="gallery-caption">বিদ্যালয় ভবন ও প্রাঙ্গণ</div>
+                    <div style="padding: 0 15px 15px; text-align: center;">
+                        <button class="btn-del" onclick="deleteGalleryImage(0)" style="display: none;">ছবি মুছুন</button>
+                    </div>
+                </div><div class="gallery-item">
+                    <div class="gallery-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1576267423445-b2e0074d68a4?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="বার্ষিক ক্রীড়া প্রতিযোগিতা" onerror="this.src='https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&amp;fit=crop&amp;w=600&amp;q=80'">
+                    </div>
+                    <div class="gallery-caption">বার্ষিক ক্রীড়া প্রতিযোগিতা</div>
+                    <div style="padding: 0 15px 15px; text-align: center;">
+                        <button class="btn-del" onclick="deleteGalleryImage(1)" style="display: none;">ছবি মুছুন</button>
+                    </div>
+                </div><div class="gallery-item">
+                    <div class="gallery-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="সাংস্কৃতিক অনুষ্ঠান" onerror="this.src='https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&amp;fit=crop&amp;w=600&amp;q=80'">
+                    </div>
+                    <div class="gallery-caption">সাংস্কৃতিক অনুষ্ঠান</div>
+                    <div style="padding: 0 15px 15px; text-align: center;">
+                        <button class="btn-del" onclick="deleteGalleryImage(2)" style="display: none;">ছবি মুছুন</button>
+                    </div>
+                </div><div class="gallery-item">
+                    <div class="gallery-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="মাল্টিমিডিয়া ক্লাস রুম" onerror="this.src='https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&amp;fit=crop&amp;w=600&amp;q=80'">
+                    </div>
+                    <div class="gallery-caption">মাল্টিমিডিয়া ক্লাস রুম</div>
+                    <div style="padding: 0 15px 15px; text-align: center;">
+                        <button class="btn-del" onclick="deleteGalleryImage(3)" style="display: none;">ছবি মুছুন</button>
+                    </div>
+                </div></div>
+        </div>
+
+        
+        <!-- শিক্ষকমণ্ডলীর তালিকা -->
+        <div class="card" id="teacherSection">
+            <div class="card-header">
+                <h2>👨‍🏫 প্রধান শিক্ষক ও সহকারী শিক্ষকমণ্ডলীর তালিকা</h2>
+            </div>
+
+            <!-- অ্যাডমিন শিক্ষক যোগ ফর্ম -->
+            <div class="admin-form-box" id="teacherAdminForm" style="display: none;">
+                <h4>+ নতুন শিক্ষক যুক্ত করুন</h4>
+                <div class="form-row">
+                    <input type="text" id="tName" placeholder="শিক্ষকের নাম">
+                    <input type="text" id="tDesignation" placeholder="পদবি (যেমন: সহকারী শিক্ষক)">
+                    <input type="text" id="tQualification" placeholder="শিক্ষাগত যোগ্যতা">
+                    <input type="text" id="tPhone" placeholder="মোবাইল নম্বর (যেমন: 01700-000000)">
+                </div>
+                <button class="btn-add" onclick="addTeacher()">শিক্ষক যুক্ত করুন</button>
+            </div>
+
+            <div class="teachers-grid" id="teachersGrid"><div class="teacher-card head-teacher">
+                    <span class="teacher-badge">প্রধান শিক্ষক (ভারপ্রাপ্ত)</span>
+                    <h3>মোঃ শামসুল আলম</h3>
+                    <p class="teacher-info">যোগ্যতা: কামিল</p>
+                    <a href="tel:01915-211867" class="teacher-phone">📞 01915-211867</a>
+                    <div style="margin-top: 10px;">
+                        <button class="btn-del" onclick="deleteTeacher(0)" style="display: none;">তালিকা থেকে মুছুন</button>
+                    </div>
+                </div><div class="teacher-card">
+                    <span class="teacher-badge">সহকারী শিক্ষক</span>
+                    <h3>পুষ্প রাণী সরকার</h3>
+                    <p class="teacher-info">যোগ্যতা: স্নাতক (সম্মান)</p>
+                    <a href="tel:01953-315171" class="teacher-phone">📞 01953-315171</a>
+                    <div style="margin-top: 10px;">
+                        <button class="btn-del" onclick="deleteTeacher(1)" style="display: none;">তালিকা থেকে মুছুন</button>
+                    </div>
+                </div><div class="teacher-card">
+                    <span class="teacher-badge">সহকারী শিক্ষক</span>
+                    <h3>আবুল কায়েস</h3>
+                    <p class="teacher-info">যোগ্যতা: বি.এ (পাস)</p>
+                    <a href="tel:01911-230801" class="teacher-phone">📞 01911-230801</a>
+                    <div style="margin-top: 10px;">
+                        <button class="btn-del" onclick="deleteTeacher(2)" style="display: none;">তালিকা থেকে মুছুন</button>
+                    </div>
+                </div><div class="teacher-card">
+                    <span class="teacher-badge">সহকারী শিক্ষক</span>
+                    <h3>হিমলতা</h3>
+                    <p class="teacher-info">যোগ্যতা: এমবিএ</p>
+                    <a href="tel:01689-703914" class="teacher-phone">📞 01689-703914</a>
+                    <div style="margin-top: 10px;">
+                        <button class="btn-del" onclick="deleteTeacher(3)" style="display: none;">তালিকা থেকে মুছুন</button>
+                    </div>
+                </div><div class="teacher-card">
+                    <span class="teacher-badge">সহকারী শিক্ষক</span>
+                    <h3>মোঃ তৈয়বুর রহমান</h3>
+                    <p class="teacher-info">যোগ্যতা: মাস্টার্স</p>
+                    <a href="tel:01747-227258" class="teacher-phone">📞 01747-227258</a>
+                    <div style="margin-top: 10px;">
+                        <button class="btn-del" onclick="deleteTeacher(4)" style="display: none;">তালিকা থেকে মুছুন</button>
+                    </div>
+                </div></div>
+        </div>
+    
+
+    <!-- অ্যাডমিন লগইন মডাল -->
+    <div class="modal" id="loginModal" style="display: none;">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">✕</button>
+            <h2 style="margin-bottom: 15px; color: #1e3a8a;">অ্যাডমিন লগইন</h2>
+            <p style="font-size: 15px; color: #64748b; margin-bottom: 15px;">শুধুমাত্র অনুমোদিত অ্যাডমিন তথ্য পরিবর্তনের জন্য প্রবেশ করতে পারবেন।</p>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>ইউজার আইডি</label>
+                    <input type="text" id="adminUser" placeholder="ইউজার আইডি দিন" required="">
+                </div>
+                <div class="form-group">
+                    <label>পাসওয়ার্ড</label>
+                    <input type="password" id="adminPass" placeholder="পাসওয়ার্ড দিন" required="">
+                </div>
+                <button type="submit" class="btn-add" style="width: 100%; padding: 12px;">প্রবেশ করুন</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ফুটার -->
+
+    <!-- যোগাযোগের ঠিকানা সেকশন -->
+        <div class="card" id="contactSection">
+            <div class="card-header">
+                <h2>📞 যোগাযোগের ঠিকানা</h2>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; font-size: 16px; color: #334155;">
+                <div>
+                    <p style="margin-bottom: 10px;">📍 <strong>ঠিকানা:</strong> গ্রাম: পশ্চিম টেংগুরিয়া, ইউনিয়ন+ডাকঘর: সিংপুর বাজার, উপজেলা: নিকলী, জেলা: কিশোরগঞ্জ</p>
+                    <p style="margin-bottom: 10px;">📞 <strong>ফোন:</strong> ০১৯১৫-২১১৮৬৭</p>
+                    <p style="margin-bottom: 10px;">✉️ <strong>ইমেইল:</strong> poschimtanguriagps@gmail.com</p>
+                </div>
+                <div>
+                    <p style="margin-bottom: 12px;">⏰ <strong>সময়সূচী:</strong> রবিবার - বৃহস্পতিবার (সকাল ৯:০০ - বিকাল ৪:০০)</p>
+                    <p style="margin-bottom: 8px; font-weight: 600;">সোশ্যাল মিডিয়ায় আমাদের সাথে যুক্ত থাকুন:</p>
+                    <div style="display: flex; gap: 10px; margin-top: 8px;">
+                        <a id="facebookLink" href="https://www.facebook.com/profile.php?id=100089186321493" target="_blank" rel="noopener noreferrer" style="background: rgb(24, 119, 242); color: white; padding: 6px 14px; border-radius: 6px; text-decoration: none; font-weight: 600; display: inline-block;">Facebook</a>
+                    </div>
+                    <div class="admin-form-box" id="facebookAdminForm" style="display: none; margin-top: 14px;">
+                        <h4>Facebook পেজের লিংক</h4>
+                        <div class="form-row">
+                            <input type="url" id="facebookUrlInput" placeholder="https://www.facebook.com/আপনার-পেজ" aria-label="Facebook পেজের লিংক">
+                        </div>
+                        <button class="btn-add" onclick="saveFacebookLink()">Facebook লিংক সংরক্ষণ করুন</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <footer>
+        <p>© ২০২৬ সর্বস্বত্ব সংরক্ষিত | পশ্চিম টেংগুরিয়া সরকারি প্রাথমিক বিদ্যালয়, উপজেলা: নিকলী, জেলা: কিশোরগঞ্জ</p>
+    </footer>
+
+    <!-- ডেটা এবং স্ক্রিপ্ট -->
+    <script id="schoolDataScript">
+        let schoolData = {
+          "facebookUrl": "https://www.facebook.com/profile.php?id=100089186321493",
+          "session": "২০২৬",
+          "classSummary": [
+                    {
+                              "className": "প্রাক-প্রাথমিক",
+                              "boys": 9,
+                              "girls": 6
+                    },
+                    {
+                              "className": "প্রথম শ্রেণি",
+                              "boys": 4,
+                              "girls": 4
+                    },
+                    {
+                              "className": "দ্বিতীয় শ্রেণি",
+                              "boys": 6,
+                              "girls": 7
+                    },
+                    {
+                              "className": "তৃতীয় শ্রেণি",
+                              "boys": 5,
+                              "girls": 3
+                    },
+                    {
+                              "className": "চতুর্থ শ্রেণি",
+                              "boys": 6,
+                              "girls": 4
+                    },
+                    {
+                              "className": "পঞ্চম শ্রেণি",
+                              "boys": 4,
+                              "girls": 8
+                    }
+          ],
+          "gallery": [
+                    {
+                              "title": "বিদ্যালয় ভবন ও প্রাঙ্গণ",
+                              "url": "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=600&q=80"
+                    },
+                    {
+                              "title": "বার্ষিক ক্রীড়া প্রতিযোগিতা",
+                              "url": "https://images.unsplash.com/photo-1576267423445-b2e0074d68a4?auto=format&fit=crop&w=600&q=80"
+                    },
+                    {
+                              "title": "সাংস্কৃতিক অনুষ্ঠান",
+                              "url": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80"
+                    },
+                    {
+                              "title": "মাল্টিমিডিয়া ক্লাস রুম",
+                              "url": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80"
+                    }
+          ],
+          "notices": [],
+          "results": [
+                    {
+                              "className": "প্রথম শ্রেণি",
+                              "roll": "101",
+                              "name": "মোঃ রাফি আহমেদ",
+                              "grade": "A+ (উত্তীর্ণ)"
+                    },
+                    {
+                              "className": "দ্বিতীয় শ্রেণি",
+                              "roll": "201",
+                              "name": "সুমাইয়া আক্তার",
+                              "grade": "A+ (উত্তীর্ণ)"
+                    },
+                    {
+                              "className": "তৃতীয় শ্রেণি",
+                              "roll": "301",
+                              "name": "তানভীর হাসান",
+                              "grade": "A (উত্তীর্ণ)"
+                    },
+                    {
+                              "className": "চতুর্থ শ্রেণি",
+                              "roll": "401",
+                              "name": "নুসরাত জাহান",
+                              "grade": "A+ (উত্তীর্ণ)"
+                    },
+                    {
+                              "className": "পঞ্চম শ্রেণি",
+                              "roll": "501",
+                              "name": "মোঃ সাকিবুল ইসলাম",
+                              "grade": "A+ (উত্তীর্ণ)"
+                    }
+          ],
+          "students": [],
+          "studentsEnc": "HjEzab+ojF0cXwTjJKifLKC7Z76/zgYTg2t2pNhTt5S6ueTyRCtPIDAy+wRIZQ==",
+          "teachers": [
+                    {
+                              "name": "মোঃ শামসুল আলম",
+                              "designation": "প্রধান শিক্ষক (ভারপ্রাপ্ত)",
+                              "qualification": "কামিল",
+                              "phone": "01915-211867",
+                              "isHead": true
+                    },
+                    {
+                              "name": "পুষ্প রাণী সরকার",
+                              "designation": "সহকারী শিক্ষক",
+                              "qualification": "স্নাতক (সম্মান)",
+                              "phone": "01953-315171",
+                              "isHead": false
+                    },
+                    {
+                              "name": "আবুল কায়েস",
+                              "designation": "সহকারী শিক্ষক",
+                              "qualification": "বি.এ (পাস)",
+                              "phone": "01911-230801",
+                              "isHead": false
+                    },
+                    {
+                              "name": "হিমলতা",
+                              "designation": "সহকারী শিক্ষক",
+                              "qualification": "এমবিএ",
+                              "phone": "01689-703914",
+                              "isHead": false
+                    },
+                    {
+                              "name": "মোঃ তৈয়বুর রহমান",
+                              "designation": "সহকারী শিক্ষক",
+                              "qualification": "মাস্টার্স",
+                              "phone": "01747-227258",
+                              "isHead": false
+                    }
+          ]
+};
+    </script>
+
+    <script>
+        let isAdminLoggedIn = false;
+        const ADMIN_USER = "admin";
+        let sessionPass = "";
+
+        // শিক্ষার্থীদের তথ্য এনক্রিপ্ট করে রাখা হয়; শুধু সঠিক পাসওয়ার্ড দিয়ে খোলা যায়
+        const PBKDF2_ITER = 200000;
+        function b64enc(buf) { let s = ''; new Uint8Array(buf).forEach(b => s += String.fromCharCode(b)); return btoa(s); }
+        function b64dec(str) { return Uint8Array.from(atob(str), c => c.charCodeAt(0)); }
+        async function deriveKey(pass, salt) {
+            const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+            return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: PBKDF2_ITER, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+        }
+        async function encryptStudents(list, pass) {
+            const salt = crypto.getRandomValues(new Uint8Array(16));
+            const iv = crypto.getRandomValues(new Uint8Array(12));
+            const key = await deriveKey(pass, salt);
+            const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(list)));
+            const out = new Uint8Array(28 + ct.byteLength);
+            out.set(salt, 0); out.set(iv, 16); out.set(new Uint8Array(ct), 28);
+            return b64enc(out);
+        }
+        async function decryptStudents(b64, pass) {
+            const data = b64dec(b64);
+            const key = await deriveKey(pass, data.slice(0, 16));
+            const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(16, 28) }, key, data.slice(28));
+            return JSON.parse(new TextDecoder().decode(pt));
+        }
+
+        function toBanglaNumber(num) {
+            const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return num.toString().replace(/\d/g, d => banglaDigits[d]);
+        }
+
+        function renderFacebookLink() {
+            const link = document.getElementById("facebookLink");
+            const url = (schoolData.facebookUrl || "").trim();
+            link.href = url || "#";
+            link.style.display = url ? "inline-block" : "none";
+            document.getElementById("facebookUrlInput").value = url;
+        }
+
+        function saveFacebookLink() {
+            const url = document.getElementById("facebookUrlInput").value.trim();
+            if (!url || !/^https?:\/\//i.test(url) || !/facebook\.com/i.test(url)) {
+                return alert("সঠিক Facebook পেজের URL দিন (যেমন: https://www.facebook.com/আপনার-পেজ)।");
+            }
+            schoolData.facebookUrl = url;
+            renderFacebookLink();
+            alert("Facebook লিংক সংরক্ষণ হয়েছে। স্থায়ীভাবে প্রকাশ করতে আপডেট করা HTML ডাউনলোড করুন।");
+        }
+
+        function renderAll() {
+            renderNotices();
+            renderClassSummary();
+            renderGallery();
+            renderStudents();
+            renderTeachers();
+            updateAdminUI();
+            renderFacebookLink();
+        }
+
+        function renderClassSummary() {
+            const sessionText = schoolData.session || "২০২৬";
+            document.getElementById('displaySessionBadge').innerText = "সেশন: " + sessionText;
+            document.getElementById('inputSessionYear').value = sessionText;
+
+            const tbody = document.getElementById('classSummaryTableBody');
+            tbody.innerHTML = '';
+
+            let totalBoys = 0;
+            let totalGirls = 0;
+
+            (schoolData.classSummary || []).forEach(item => {
+                const boys = parseInt(item.boys) || 0;
+                const girls = parseInt(item.girls) || 0;
+                const total = boys + girls;
+
+                totalBoys += boys;
+                totalGirls += girls;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${item.className}</strong></td>
+                    <td>${toBanglaNumber(boys)}</td>
+                    <td>${toBanglaNumber(girls)}</td>
+                    <td><strong>${toBanglaNumber(total)}</strong></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const grandTotal = totalBoys + totalGirls;
+            const totalTr = document.createElement('tr');
+            totalTr.className = 'total-row';
+            totalTr.innerHTML = `
+                <td>সর্বমোট</td>
+                <td>${toBanglaNumber(totalBoys)}</td>
+                <td>${toBanglaNumber(totalGirls)}</td>
+                <td>${toBanglaNumber(grandTotal)}</td>
+            `;
+            tbody.appendChild(totalTr);
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = '';
+            (schoolData.gallery || []).forEach((img, index) => {
+                const div = document.createElement('div');
+                div.className = 'gallery-item';
+                div.innerHTML = `
+                    <div class="gallery-img-wrap">
+                        <img src="${img.url}" alt="${img.title}" onerror="this.src='https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=600&q=80'">
+                    </div>
+                    <div class="gallery-caption">${img.title}</div>
+                    <div style="padding: 0 15px 15px; text-align: center;">
+                        <button class="btn-del" onclick="deleteGalleryImage(${index})">ছবি মুছুন</button>
+                    </div>
+                `;
+                grid.appendChild(div);
+            });
+        }
+
+        function addGalleryImage() {
+            const title = document.getElementById('imgTitle').value.trim();
+            const url = document.getElementById('imgUrl').value.trim();
+            if (!title || !url) return alert('ছবির শিরোনাম ও লিংক দিন।');
+
+            schoolData.gallery.push({ title, url });
+            document.getElementById('imgTitle').value = '';
+            document.getElementById('imgUrl').value = '';
+            renderAll();
+            alert('গ্যালারিতে নতুন ছবি যুক্ত হয়েছে!');
+        }
+
+        function deleteGalleryImage(index) {
+            if (confirm('আপনি কি এই ছবি গ্যালারি থেকে মুছে ফেলতে চান?')) {
+                schoolData.gallery.splice(index, 1);
+                renderAll();
+            }
+        }
+
+        function updateSession() {
+            const newSession = document.getElementById('inputSessionYear').value.trim();
+            if (!newSession) return alert('সেশন লিখুন (যেমন: ২০২৬)।');
+            schoolData.session = newSession;
+            renderAll();
+            alert('সেশন সফলভাবে আপডেট হয়েছে!');
+        }
+
+        function updateClassSummary() {
+            const className = document.getElementById('sumClass').value;
+            const boys = parseInt(document.getElementById('sumBoys').value);
+            const girls = parseInt(document.getElementById('sumGirls').value);
+
+            if (isNaN(boys) || isNaN(girls) || boys < 0 || girls < 0) {
+                return alert('বালক ও বালিকার সঠিক সংখ্যা দিন।');
+            }
+
+            const existing = schoolData.classSummary.find(c => c.className === className);
+            if (existing) {
+                existing.boys = boys;
+                existing.girls = girls;
+            } else {
+                schoolData.classSummary.push({ className, boys, girls });
+            }
+
+            document.getElementById('sumBoys').value = '';
+            document.getElementById('sumGirls').value = '';
+            renderAll();
+            alert(`${className}-এর শিক্ষার্থীর সংখ্যা হালনাগাদ হয়েছে!`);
+        }
+
+        function renderNotices() {
+            const list = document.getElementById('noticeList');
+            list.innerHTML = '';
+            schoolData.notices.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <div>
+                        <div class="notice-title">${item.title}</div>
+                        <span class="notice-date">তারিখ: ${item.date}</span>
+                    </div>
+                    <button class="btn-del" onclick="deleteNotice(${index})">মুছুন</button>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function renderStudents() {
+            const tbody = document.getElementById('studentTableBody');
+            const filterClass = document.getElementById('filterStudentClass').value;
+            const searchQuery = document.getElementById('searchStudentInput').value.trim().toLowerCase();
+
+            tbody.innerHTML = '';
+            if (!isAdminLoggedIn) return;
+            schoolData.students.forEach((stu, index) => {
+                const matchClass = (filterClass === 'সকল' || stu.className === filterClass);
+                const matchSearch = (
+                    stu.name.toLowerCase().includes(searchQuery) ||
+                    stu.roll.toLowerCase().includes(searchQuery) ||
+                    stu.birthReg.toLowerCase().includes(searchQuery)
+                );
+
+                if (matchClass && matchSearch) {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${stu.className}</td>
+                        <td><strong>${stu.roll}</strong></td>
+                        <td>${stu.name}</td>
+                        <td>${stu.birthReg}</td>
+                        <td>${stu.phone || '-'}</td>
+                        <td class="admin-col" style="display: ${isAdminLoggedIn ? 'table-cell' : 'none'};">
+                            <button class="btn-del" style="display: inline-block;" onclick="deleteStudent(${index})">মুছুন</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                }
+            });
+
+            if (tbody.innerHTML === '') {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #64748b;">কোনো শিক্ষার্থীর তথ্য পাওয়া যায়নি।</td></tr>`;
+            }
+        }
+
+        function renderTeachers() {
+            const grid = document.getElementById('teachersGrid');
+            grid.innerHTML = '';
+            schoolData.teachers.forEach((t, index) => {
+                const card = document.createElement('div');
+                card.className = t.isHead ? 'teacher-card head-teacher' : 'teacher-card';
+                card.innerHTML = `
+                    <span class="teacher-badge">${t.designation}</span>
+                    <h3>${t.name}</h3>
+                    <p class="teacher-info">যোগ্যতা: ${t.qualification}</p>
+                    <a href="tel:${t.phone}" class="teacher-phone">📞 ${t.phone}</a>
+                    <div style="margin-top: 10px;">
+                        <button class="btn-del" onclick="deleteTeacher(${index})">তালিকা থেকে মুছুন</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function updateAdminUI() {
+            const displayStyle = isAdminLoggedIn ? 'block' : 'none';
+            document.getElementById('adminBar').style.display = displayStyle;
+            document.getElementById('noticeAdminForm').style.display = displayStyle;
+            document.getElementById('resultAdminForm').style.display = displayStyle;
+            document.getElementById('classSummaryAdminForm').style.display = displayStyle;
+            document.getElementById('galleryAdminForm').style.display = displayStyle;
+            document.getElementById('studentAdminForm').style.display = displayStyle;
+            document.getElementById('teacherAdminForm').style.display = displayStyle;
+            document.getElementById('facebookAdminForm').style.display = displayStyle;
+            document.getElementById('studentSection').style.display = displayStyle;
+            document.getElementById('studentNavItem').style.display = isAdminLoggedIn ? 'list-item' : 'none';
+            document.getElementById('loginNavBtn').style.display = isAdminLoggedIn ? 'none' : 'inline-block';
+            document.getElementById('logoutNavBtn').style.display = isAdminLoggedIn ? 'inline-block' : 'none';
+
+            document.querySelectorAll('.btn-del').forEach(btn => {
+                btn.style.display = isAdminLoggedIn ? 'inline-block' : 'none';
+            });
+
+            document.querySelectorAll('.admin-col').forEach(col => {
+                col.style.display = isAdminLoggedIn ? 'table-cell' : 'none';
+            });
+        }
+
+        function toggleMenu() {
+            const navList = document.getElementById('navList');
+            const menuBtn = document.getElementById('menuBtn');
+            navList.classList.toggle('active');
+            menuBtn.innerHTML = navList.classList.contains('active') ? '✕ বন্ধ' : '☰ মেনু';
+        }
+
+        function openModal() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('adminUser').value.trim();
+            const pass = document.getElementById('adminPass').value.trim();
+
+            if (!window.crypto || !crypto.subtle) {
+                return alert('নিরাপদ সংযোগ (https) ছাড়া অ্যাডমিন প্রবেশ করা যাবে না।');
+            }
+            try {
+                if (user !== ADMIN_USER) throw new Error('bad user');
+                schoolData.students = await decryptStudents(schoolData.studentsEnc, pass);
+                sessionPass = pass;
+                isAdminLoggedIn = true;
+                document.getElementById('adminPass').value = '';
+                closeModal();
+                renderAll();
+                alert('অ্যাডমিন হিসেবে সফলভাবে প্রবেশ করেছেন!');
+            } catch (err) {
+                alert('ভুল ইউজার আইডি অথবা পাসওয়ার্ড! অনুগ্রহ করে সঠিক তথ্য দিন।');
+            }
+        }
+
+        async function logoutAdmin() {
+            schoolData.studentsEnc = await encryptStudents(schoolData.students, sessionPass);
+            schoolData.students = [];
+            sessionPass = "";
+            isAdminLoggedIn = false;
+            renderAll();
+            alert('আপনি অ্যাডমিন প্যানেল থেকে বের হয়েছেন।');
+        }
+
+        function addNotice() {
+            const title = document.getElementById('newNoticeTitle').value.trim();
+            const date = document.getElementById('newNoticeDate').value.trim() || 'আজকের তারিখ';
+            if (!title) return alert('নোটিশের শিরোনাম লিখুন।');
+            schoolData.notices.unshift({ title, date });
+            document.getElementById('newNoticeTitle').value = '';
+            document.getElementById('newNoticeDate').value = '';
+            renderAll();
+        }
+
+        function deleteNotice(index) {
+            if (confirm('আপনি কি এই নোটিশটি মুছে ফেলতে চান?')) {
+                schoolData.notices.splice(index, 1);
+                renderAll();
+            }
+        }
+
+        function addResult() {
+            const className = document.getElementById('resClass').value;
+            const roll = document.getElementById('resRoll').value.trim();
+            const name = document.getElementById('resName').value.trim();
+            const grade = document.getElementById('resGpa').value.trim();
+            if (!roll || !name || !grade) return alert('সকল তথ্য পূরণ করুন।');
+
+            const existingIndex = schoolData.results.findIndex(r => r.className === className && r.roll === roll);
+            if (existingIndex > -1) {
+                schoolData.results[existingIndex] = { className, roll, name, grade };
+            } else {
+                schoolData.results.push({ className, roll, name, grade });
+            }
+            document.getElementById('resRoll').value = '';
+            document.getElementById('resName').value = '';
+            document.getElementById('resGpa').value = '';
+            alert('ফলাফল সফলভাবে যুক্ত হয়েছে!');
+        }
+
+        function searchResult() {
+            const className = document.getElementById('searchClass').value;
+            const roll = document.getElementById('searchRoll').value.trim();
+            const output = document.getElementById('resultOutput');
+
+            const found = schoolData.results.find(r => r.className === className && r.roll === roll);
+            output.style.display = 'block';
+            if (found) {
+                output.innerHTML = `
+                    <strong style="color: #1e3a8a; font-size: 18px;">শিক্ষার্থীর নাম: ${found.name}</strong><br>
+                    শ্রেণি: ${found.className} | রোল: ${found.roll}<br>
+                    ফলাফল: <span style="color: #059669; font-weight: 700;">${found.grade}</span>
+                `;
+            } else {
+                output.innerHTML = `<span style="color: #dc2626; font-weight: 600;">দুঃখিত! এই শ্রেণি ও রোল নম্বরের কোনো ফলাফল পাওয়া যায়নি।</span>`;
+            }
+        }
+
+        function addStudent() {
+            const className = document.getElementById('stuClass').value;
+            const roll = document.getElementById('stuRoll').value.trim();
+            const name = document.getElementById('stuName').value.trim();
+            const birthReg = document.getElementById('stuBirthReg').value.trim();
+            const phone = document.getElementById('stuGuardianPhone').value.trim();
+
+            if (!roll || !name || !birthReg) {
+                return alert('শ্রেণি, রোল, শিক্ষার্থীর নাম এবং জন্মনিবন্ধন নম্বর অবশ্যই দিতে হবে।');
+            }
+
+            schoolData.students.push({ className, roll, name, birthReg, phone });
+            document.getElementById('stuRoll').value = '';
+            document.getElementById('stuName').value = '';
+            document.getElementById('stuBirthReg').value = '';
+            document.getElementById('stuGuardianPhone').value = '';
+            renderAll();
+            alert('শিক্ষার্থীর তথ্য সফলভাবে যুক্ত হয়েছে!');
+        }
+
+        function deleteStudent(index) {
+            if (confirm('আপনি কি এই শিক্ষার্থীর তথ্য মুছে ফেলতে চান?')) {
+                schoolData.students.splice(index, 1);
+                renderAll();
+            }
+        }
+
+        function uploadCSV() {
+            const fileInput = document.getElementById('csvFileInput');
+            const file = fileInput.files[0];
+            if (!file) return alert('অনুগ্রহ করে একটি CSV ফাইল নির্বাচন করুন।');
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const text = e.target.result;
+                const lines = text.split(/\r?\n/);
+                let addedCount = 0;
+
+                lines.forEach((line, idx) => {
+                    if (!line.trim()) return;
+                    const cols = line.split(',').map(c => c.trim());
+                    if (idx === 0 && (cols[0].includes('শ্রেণি') || cols[0].toLowerCase().includes('class'))) {
+                        return;
+                    }
+                    if (cols.length >= 4) {
+                        schoolData.students.push({
+                            className: cols[0],
+                            roll: cols[1],
+                            name: cols[2],
+                            birthReg: cols[3],
+                            phone: cols[4] || ''
+                        });
+                        addedCount++;
+                    }
+                });
+
+                fileInput.value = '';
+                renderAll();
+                alert(`সফলভাবে ${addedCount} জন শিক্ষার্থীর তথ্য আপলোড করা হয়েছে!`);
+            };
+            reader.readAsText(file, 'UTF-8');
+        }
+
+        function downloadSampleCSV() {
+            const csvContent = "শ্রেণি,রোল,শিক্ষার্থীর নাম,জন্মনিবন্ধন নম্বর,অভিভাবকের মোবাইল\nপ্রথম শ্রেণি,102,মোঃ আরিফ হোসেন,20194815421009876,01711-223344\nদ্বিতীয় শ্রেণি,202,ফাতেমা আক্তার,20184815421005432,01811-556677";
+            const blob = new Blob(["\uFEFF" + csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'sample_students.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function addTeacher() {
+            const name = document.getElementById('tName').value.trim();
+            const designation = document.getElementById('tDesignation').value.trim() || 'সহকারী শিক্ষক';
+            const qualification = document.getElementById('tQualification').value.trim();
+            const phone = document.getElementById('tPhone').value.trim();
+            if (!name || !phone) return alert('শিক্ষকের নাম ও মোবাইল নম্বর দিন।');
+
+            schoolData.teachers.push({ name, designation, qualification, phone, isHead: false });
+            document.getElementById('tName').value = '';
+            document.getElementById('tDesignation').value = '';
+            document.getElementById('tQualification').value = '';
+            document.getElementById('tPhone').value = '';
+            renderAll();
+        }
+
+        function deleteTeacher(index) {
+            if (confirm('আপনি কি এই শিক্ষকের তথ্য তালিকা থেকে মুছতে চান?')) {
+                schoolData.teachers.splice(index, 1);
+                renderAll();
+            }
+        }
+
+        async function exportUpdatedHTML() {
+            const wasAdmin = isAdminLoggedIn;
+            const enc = wasAdmin ? await encryptStudents(schoolData.students, sessionPass) : schoolData.studentsEnc;
+            isAdminLoggedIn = false;
+            renderAll();
+
+            const exportData = Object.assign({}, schoolData, { students: [], studentsEnc: enc });
+            const dataScript = document.getElementById('schoolDataScript');
+            dataScript.textContent = "\n        let schoolData = " + JSON.stringify(exportData, null, 12) + ";\n    ";
+
+            const fullHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const blob = new Blob([fullHTML], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = "index.html";
+            a.click();
+            URL.revokeObjectURL(url);
+
+            isAdminLoggedIn = wasAdmin;
+            renderAll();
+            alert('আপনার আপডেট করা ওয়েবসাইট ফাইল (index.html) ডাউনলোড হয়েছে!');
+        }
+
+        renderAll();
+    </script>
+
+
+
+
+
+</body><div id="codex-browser-sidebar-comments-root" style="position: fixed; inset: 0px; pointer-events: none; z-index: 2147483647;"></div></html>
