@@ -493,6 +493,68 @@
             font-size: 16px;
         }
 
+        /* QR কোড জেনারেটর সেকশন */
+        .qr-section-box {
+            margin-top: 22px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .qr-controls {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .qr-controls h3 {
+            font-size: 19px;
+            color: #1e3a8a;
+            margin-bottom: 6px;
+        }
+
+        .qr-controls p {
+            font-size: 15px;
+            color: #475569;
+            margin-bottom: 12px;
+        }
+
+        .qr-btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .qr-preview-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+            min-width: 190px;
+        }
+
+        .qr-preview-card img {
+            width: 150px;
+            height: 150px;
+            display: block;
+            margin: 0 auto 8px;
+            background: #ffffff;
+            padding: 6px;
+            border-radius: 8px;
+        }
+
+        .qr-url-text {
+            font-size: 12px;
+            color: #334155;
+            word-break: break-all;
+            max-width: 220px;
+        }
+
         /* লগইন মডাল */
         .modal {
             display: none;
@@ -608,7 +670,7 @@
         <p style="font-size: 14px; color: #78350f; margin-top: 8px;">নতুন ছবি, শিক্ষার্থী বা নোটিশ যোগ করার পর এই বাটনে ক্লিক করে নতুন ফাইলটি ডাউনলোড করুন এবং আপনার হোস্টিংয়ে আপলোড করুন।</p>
     </div>
 
-   
+    <div class="container">
         <!-- নোটিশ এবং ফলাফল -->
         <div class="grid-2">
             <!-- নোটিশ বোর্ড -->
@@ -718,42 +780,7 @@
                             <th>মোট শিক্ষার্থী</th>
                         </tr>
                     </thead>
-                    <tbody id="classSummaryTableBody"><tr>
-                    <td><strong>প্রাক-প্রাথমিক</strong></td>
-                    <td>৯</td>
-                    <td>৬</td>
-                    <td><strong>১৫</strong></td>
-                </tr><tr>
-                    <td><strong>প্রথম শ্রেণি</strong></td>
-                    <td>৪</td>
-                    <td>৪</td>
-                    <td><strong>৮</strong></td>
-                </tr><tr>
-                    <td><strong>দ্বিতীয় শ্রেণি</strong></td>
-                    <td>৬</td>
-                    <td>৭</td>
-                    <td><strong>১৩</strong></td>
-                </tr><tr>
-                    <td><strong>তৃতীয় শ্রেণি</strong></td>
-                    <td>৫</td>
-                    <td>৩</td>
-                    <td><strong>৮</strong></td>
-                </tr><tr>
-                    <td><strong>চতুর্থ শ্রেণি</strong></td>
-                    <td>৬</td>
-                    <td>৪</td>
-                    <td><strong>১০</strong></td>
-                </tr><tr>
-                    <td><strong>পঞ্চম শ্রেণি</strong></td>
-                    <td>৪</td>
-                    <td>৮</td>
-                    <td><strong>১২</strong></td>
-                </tr><tr class="total-row">
-                <td>সর্বমোট</td>
-                <td>৩৪</td>
-                <td>৩২</td>
-                <td>৬৬</td>
-            </tr></tbody>
+                    <tbody id="classSummaryTableBody"></tbody>
                 </table>
             </div>
         </div>
@@ -841,42 +868,9 @@
                 <button class="btn-add" onclick="addGalleryImage()">ছবি যুক্ত করুন</button>
             </div>
 
-            <div class="gallery-grid" id="galleryGrid"><div class="gallery-item">
-                    <div class="gallery-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="বিদ্যালয় ভবন ও প্রাঙ্গণ" onerror="this.src='https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&amp;fit=crop&amp;w=600&amp;q=80'">
-                    </div>
-                    <div class="gallery-caption">বিদ্যালয় ভবন ও প্রাঙ্গণ</div>
-                    <div style="padding: 0 15px 15px; text-align: center;">
-                        <button class="btn-del" onclick="deleteGalleryImage(0)" style="display: none;">ছবি মুছুন</button>
-                    </div>
-                </div><div class="gallery-item">
-                    <div class="gallery-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1576267423445-b2e0074d68a4?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="বার্ষিক ক্রীড়া প্রতিযোগিতা" onerror="this.src='https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&amp;fit=crop&amp;w=600&amp;q=80'">
-                    </div>
-                    <div class="gallery-caption">বার্ষিক ক্রীড়া প্রতিযোগিতা</div>
-                    <div style="padding: 0 15px 15px; text-align: center;">
-                        <button class="btn-del" onclick="deleteGalleryImage(1)" style="display: none;">ছবি মুছুন</button>
-                    </div>
-                </div><div class="gallery-item">
-                    <div class="gallery-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="সাংস্কৃতিক অনুষ্ঠান" onerror="this.src='https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&amp;fit=crop&amp;w=600&amp;q=80'">
-                    </div>
-                    <div class="gallery-caption">সাংস্কৃতিক অনুষ্ঠান</div>
-                    <div style="padding: 0 15px 15px; text-align: center;">
-                        <button class="btn-del" onclick="deleteGalleryImage(2)" style="display: none;">ছবি মুছুন</button>
-                    </div>
-                </div><div class="gallery-item">
-                    <div class="gallery-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="মাল্টিমিডিয়া ক্লাস রুম" onerror="this.src='https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&amp;fit=crop&amp;w=600&amp;q=80'">
-                    </div>
-                    <div class="gallery-caption">মাল্টিমিডিয়া ক্লাস রুম</div>
-                    <div style="padding: 0 15px 15px; text-align: center;">
-                        <button class="btn-del" onclick="deleteGalleryImage(3)" style="display: none;">ছবি মুছুন</button>
-                    </div>
-                </div></div>
+            <div class="gallery-grid" id="galleryGrid"></div>
         </div>
 
-        
         <!-- শিক্ষকমণ্ডলীর তালিকা -->
         <div class="card" id="teacherSection">
             <div class="card-header">
@@ -895,73 +889,10 @@
                 <button class="btn-add" onclick="addTeacher()">শিক্ষক যুক্ত করুন</button>
             </div>
 
-            <div class="teachers-grid" id="teachersGrid"><div class="teacher-card head-teacher">
-                    <span class="teacher-badge">প্রধান শিক্ষক (ভারপ্রাপ্ত)</span>
-                    <h3>মোঃ শামসুল আলম</h3>
-                    <p class="teacher-info">যোগ্যতা: কামিল</p>
-                    <a href="tel:01915-211867" class="teacher-phone">📞 01915-211867</a>
-                    <div style="margin-top: 10px;">
-                        <button class="btn-del" onclick="deleteTeacher(0)" style="display: none;">তালিকা থেকে মুছুন</button>
-                    </div>
-                </div><div class="teacher-card">
-                    <span class="teacher-badge">সহকারী শিক্ষক</span>
-                    <h3>পুষ্প রাণী সরকার</h3>
-                    <p class="teacher-info">যোগ্যতা: স্নাতক (সম্মান)</p>
-                    <a href="tel:01953-315171" class="teacher-phone">📞 01953-315171</a>
-                    <div style="margin-top: 10px;">
-                        <button class="btn-del" onclick="deleteTeacher(1)" style="display: none;">তালিকা থেকে মুছুন</button>
-                    </div>
-                </div><div class="teacher-card">
-                    <span class="teacher-badge">সহকারী শিক্ষক</span>
-                    <h3>আবুল কায়েস</h3>
-                    <p class="teacher-info">যোগ্যতা: বি.এ (পাস)</p>
-                    <a href="tel:01911-230801" class="teacher-phone">📞 01911-230801</a>
-                    <div style="margin-top: 10px;">
-                        <button class="btn-del" onclick="deleteTeacher(2)" style="display: none;">তালিকা থেকে মুছুন</button>
-                    </div>
-                </div><div class="teacher-card">
-                    <span class="teacher-badge">সহকারী শিক্ষক</span>
-                    <h3>হিমলতা</h3>
-                    <p class="teacher-info">যোগ্যতা: এমবিএ</p>
-                    <a href="tel:01689-703914" class="teacher-phone">📞 01689-703914</a>
-                    <div style="margin-top: 10px;">
-                        <button class="btn-del" onclick="deleteTeacher(3)" style="display: none;">তালিকা থেকে মুছুন</button>
-                    </div>
-                </div><div class="teacher-card">
-                    <span class="teacher-badge">সহকারী শিক্ষক</span>
-                    <h3>মোঃ তৈয়বুর রহমান</h3>
-                    <p class="teacher-info">যোগ্যতা: মাস্টার্স</p>
-                    <a href="tel:01747-227258" class="teacher-phone">📞 01747-227258</a>
-                    <div style="margin-top: 10px;">
-                        <button class="btn-del" onclick="deleteTeacher(4)" style="display: none;">তালিকা থেকে মুছুন</button>
-                    </div>
-                </div></div>
+            <div class="teachers-grid" id="teachersGrid"></div>
         </div>
-    
 
-    <!-- অ্যাডমিন লগইন মডাল -->
-    <div class="modal" id="loginModal" style="display: none;">
-        <div class="modal-content">
-            <button class="close-btn" onclick="closeModal()">✕</button>
-            <h2 style="margin-bottom: 15px; color: #1e3a8a;">অ্যাডমিন লগইন</h2>
-            <p style="font-size: 15px; color: #64748b; margin-bottom: 15px;">শুধুমাত্র অনুমোদিত অ্যাডমিন তথ্য পরিবর্তনের জন্য প্রবেশ করতে পারবেন।</p>
-            <form onsubmit="handleLogin(event)">
-                <div class="form-group">
-                    <label>ইউজার আইডি</label>
-                    <input type="text" id="adminUser" placeholder="ইউজার আইডি দিন" required="">
-                </div>
-                <div class="form-group">
-                    <label>পাসওয়ার্ড</label>
-                    <input type="password" id="adminPass" placeholder="পাসওয়ার্ড দিন" required="">
-                </div>
-                <button type="submit" class="btn-add" style="width: 100%; padding: 12px;">প্রবেশ করুন</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- ফুটার -->
-
-    <!-- যোগাযোগের ঠিকানা সেকশন -->
+        <!-- যোগাযোগের ঠিকানা সেকশন -->
         <div class="card" id="contactSection">
             <div class="card-header">
                 <h2>📞 যোগাযোগের ঠিকানা</h2>
@@ -987,7 +918,45 @@
                     </div>
                 </div>
             </div>
+
+            <!-- QR কোড জেনারেটর -->
+            <div class="qr-section-box" id="qrGeneratorBox">
+                <div class="qr-controls">
+                    <h3>📱 ওয়েবসাইট QR কোড</h3>
+                    <p>স্মার্টফোনের ক্যামেরা দিয়ে স্ক্যান করে সরাসরি ওয়েবসাইটে প্রবেশ করুন অথবা QR কোডটি ডাউনলোড করে নোটিশ বোর্ডে ব্যবহার করুন।</p>
+                    <input type="url" id="qrSiteUrl" value="https://poschimtanguriagps-glitch.github.io/poschim-tanguria-gps/" placeholder="ওয়েবসাইটের লিংক দিন" aria-label="ওয়েবসাইটের লিংক">
+                    <div class="qr-btn-group">
+                        <button class="btn-add" type="button" onclick="generateSchoolQR()">QR কোড তৈরি করুন</button>
+                        <button class="btn-csv" type="button" onclick="downloadSchoolQR()">QR কোড ডাউনলোড করুন</button>
+                    </div>
+                </div>
+                <div class="qr-preview-card">
+                    <img id="schoolQrImage" src="" alt="স্কুল ওয়েবসাইট QR কোড" crossorigin="anonymous">
+                    <div class="qr-url-text" id="schoolQrUrlText"></div>
+                </div>
+            </div>
         </div>
+    </div>
+
+    <!-- অ্যাডমিন লগইন মডাল -->
+    <div class="modal" id="loginModal" style="display: none;">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">✕</button>
+            <h2 style="margin-bottom: 15px; color: #1e3a8a;">অ্যাডমিন লগইন</h2>
+            <p style="font-size: 15px; color: #64748b; margin-bottom: 15px;">শুধুমাত্র অনুমোদিত অ্যাডমিন তথ্য পরিবর্তনের জন্য প্রবেশ করতে পারবেন।</p>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>ইউজার আইডি</label>
+                    <input type="text" id="adminUser" placeholder="ইউজার আইডি দিন" required="">
+                </div>
+                <div class="form-group">
+                    <label>পাসওয়ার্ড</label>
+                    <input type="password" id="adminPass" placeholder="পাসওয়ার্ড দিন" required="">
+                </div>
+                <button type="submit" class="btn-add" style="width: 100%; padding: 12px;">প্রবেশ করুন</button>
+            </form>
+        </div>
+    </div>
 
     <footer>
         <p>© ২০২৬ সর্বস্বত্ব সংরক্ষিত | পশ্চিম টেংগুরিয়া সরকারি প্রাথমিক বিদ্যালয়, উপজেলা: নিকলী, জেলা: কিশোরগঞ্জ</p>
@@ -1157,6 +1126,42 @@
             return num.toString().replace(/\d/g, d => banglaDigits[d]);
         }
 
+        function generateSchoolQR() {
+            const input = document.getElementById('qrSiteUrl');
+            const url = (input.value || '').trim();
+            if (!url) {
+                alert('অনুগ্রহ করে একটি ওয়েবসাইটের লিংক দিন।');
+                return;
+            }
+            const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=${encodeURIComponent(url)}`;
+            document.getElementById('schoolQrImage').src = qrApiUrl;
+            document.getElementById('schoolQrUrlText').innerText = url;
+        }
+
+        async function downloadSchoolQR() {
+            const url = (document.getElementById('qrSiteUrl').value || '').trim();
+            if (!url) {
+                alert('আগে একটি ওয়েবসাইটের লিংক দিন।');
+                return;
+            }
+            try {
+                const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&margin=15&data=${encodeURIComponent(url)}`;
+                const response = await fetch(qrApiUrl);
+                const blob = await response.blob();
+                const blobUrl = URL.createObjectURL(blob);
+
+                const a = document.createElement('a');
+                a.href = blobUrl;
+                a.download = 'poschim-tanguria-gps-qr.png';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(blobUrl);
+            } catch (err) {
+                alert('QR কোড ডাউনলোড করতে সমস্যা হয়েছে। ইন্টারনেট সংযোগ যাচাই করুন।');
+            }
+        }
+
         function renderFacebookLink() {
             const link = document.getElementById("facebookLink");
             const url = (schoolData.facebookUrl || "").trim();
@@ -1183,6 +1188,7 @@
             renderTeachers();
             updateAdminUI();
             renderFacebookLink();
+            generateSchoolQR();
         }
 
         function renderClassSummary() {
@@ -1613,9 +1619,5 @@
 
         renderAll();
     </script>
-
-
-
-
-
-</body><div id="codex-browser-sidebar-comments-root" style="position: fixed; inset: 0px; pointer-events: none; z-index: 2147483647;"></div></html>
+</body>
+</html>
