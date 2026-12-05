@@ -493,32 +493,17 @@
             font-size: 16px;
         }
 
-        /* QR কোড জেনারেটর সেকশন */
-        .qr-section-box {
-            margin-top: 22px;
-            padding-top: 20px;
-            border-top: 1px solid #e2e8f0;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
+        /* কিউআর কোড জেনারেটর বক্স */
+        #qrGeneratorBox {
+            margin-top: 20px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 18px;
+            max-width: 380px;
         }
 
-        .qr-controls {
-            flex: 1;
-            min-width: 260px;
-        }
-
-        .qr-controls h3 {
-            font-size: 19px;
-            color: #1e3a8a;
-            margin-bottom: 6px;
-        }
-
-        .qr-controls p {
-            font-size: 15px;
-            color: #475569;
+        #qrGeneratorBox input {
             margin-bottom: 12px;
         }
 
@@ -526,33 +511,18 @@
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
-            margin-top: 10px;
+            margin-bottom: 14px;
         }
 
-        .qr-preview-card {
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            padding: 14px;
-            text-align: center;
-            min-width: 190px;
-        }
-
-        .qr-preview-card img {
-            width: 150px;
-            height: 150px;
+        #schoolQrImage {
+            width: 170px;
+            height: 170px;
             display: block;
-            margin: 0 auto 8px;
+            margin: 0 auto;
             background: #ffffff;
             padding: 6px;
             border-radius: 8px;
-        }
-
-        .qr-url-text {
-            font-size: 12px;
-            color: #334155;
-            word-break: break-all;
-            max-width: 220px;
+            border: 1px solid #e2e8f0;
         }
 
         /* লগইন মডাল */
@@ -919,21 +889,13 @@
                 </div>
             </div>
 
-            <!-- QR কোড জেনারেটর -->
-            <div class="qr-section-box" id="qrGeneratorBox">
-                <div class="qr-controls">
-                    <h3>📱 ওয়েবসাইট QR কোড</h3>
-                    <p>স্মার্টফোনের ক্যামেরা দিয়ে স্ক্যান করে সরাসরি ওয়েবসাইটে প্রবেশ করুন অথবা QR কোডটি ডাউনলোড করে নোটিশ বোর্ডে ব্যবহার করুন।</p>
-                    <input type="url" id="qrSiteUrl" value="https://poschimtanguriagps-glitch.github.io/poschim-tanguria-gps/" placeholder="ওয়েবসাইটের লিংক দিন" aria-label="ওয়েবসাইটের লিংক">
-                    <div class="qr-btn-group">
-                        <button class="btn-add" type="button" onclick="generateSchoolQR()">QR কোড তৈরি করুন</button>
-                        <button class="btn-csv" type="button" onclick="downloadSchoolQR()">QR কোড ডাউনলোড করুন</button>
-                    </div>
+            <!-- শুধু কিউআর কোড জেনারেটর বক্স -->
+            <div id="qrGeneratorBox">
+                <input type="url" id="qrSiteUrl" value="https://poschimtanguriagps-glitch.github.io/poschim-tanguria-gps/" oninput="generateSchoolQR()" placeholder="ওয়েবসাইটের লিংক দিন" aria-label="ওয়েবসাইটের লিংক">
+                <div class="qr-btn-group">
+                    <button class="btn-csv" type="button" onclick="downloadSchoolQR()">QR কোড ডাউনলোড করুন</button>
                 </div>
-                <div class="qr-preview-card">
-                    <img id="schoolQrImage" src="" alt="স্কুল ওয়েবসাইট QR কোড" crossorigin="anonymous">
-                    <div class="qr-url-text" id="schoolQrUrlText"></div>
-                </div>
+                <img id="schoolQrImage" src="" alt="স্কুল ওয়েবসাইট QR কোড" crossorigin="anonymous">
             </div>
         </div>
     </div>
@@ -1128,14 +1090,13 @@
 
         function generateSchoolQR() {
             const input = document.getElementById('qrSiteUrl');
+            const img = document.getElementById('schoolQrImage');
             const url = (input.value || '').trim();
             if (!url) {
-                alert('অনুগ্রহ করে একটি ওয়েবসাইটের লিংক দিন।');
+                img.removeAttribute('src');
                 return;
             }
-            const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=${encodeURIComponent(url)}`;
-            document.getElementById('schoolQrImage').src = qrApiUrl;
-            document.getElementById('schoolQrUrlText').innerText = url;
+            img.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=${encodeURIComponent(url)}`;
         }
 
         async function downloadSchoolQR() {
